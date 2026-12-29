@@ -254,8 +254,6 @@ def route(runs, n, on, hue):
 
 def render(repos, today):
     st = stats(repos, today)
-    total = sum(x["stargazers_count"] for x in repos) if repos else 0
-    nrep = len(repos) if repos else 0
     rev = (today - JOINED).days
     on = {k: (v[1] is not None and v[1] <= ACTIVE_DAYS) for k, v in st.items()}
     rnd = random.Random(6)
@@ -306,6 +304,20 @@ def render(repos, today):
         f'<rect x="60" y="60" width="{W - 120}" height="{H - 120}" fill="none" stroke="#4a4552" stroke-opacity=".7" stroke-width=".8"/>',
         f'<rect x="62.5" y="62.5" width="{W - 125}" height="{H - 125}" fill="none" stroke="#4a4552" stroke-opacity=".45" stroke-width=".6"/>',
     ]
+    # bond wires from each pad out to a lead finger on the package
+    cx0, cy0 = W / 2, H / 2
+    for i in range(37):
+        px = 58 + i * 20.6
+        fx = cx0 + (px - cx0) * 1.035
+        for py, fy in ((48, 17), (H - 48, H - 17)):
+            o.append(f'<path d="M{px:.1f} {py}Q{(px + fx) / 2:.1f} {(py + fy) / 2 + (3 if fy < py else -3)} {fx:.1f} {fy}" fill="none" stroke="#c9ad6a" stroke-opacity=".5" stroke-width=".6"/>')
+            o.append(r(round(fx - 3, 1), fy - 3 if fy < py else fy - 1, 6, 4, "#5e5236", extra=' rx=".6"'))
+    for i in range(22):
+        py = 69 + i * 19.6
+        fy = cy0 + (py - cy0) * 1.035
+        for px, fx in ((48, 17), (W - 48, W - 17)):
+            o.append(f'<path d="M{px} {py:.1f}Q{(px + fx) / 2 + (3 if fx < px else -3)} {(py + fy) / 2:.1f} {fx} {fy:.1f}" fill="none" stroke="#c9ad6a" stroke-opacity=".5" stroke-width=".6"/>')
+            o.append(r(fx - 3 if fx < px else fx - 1, round(fy - 3, 1), 4, 6, "#5e5236", extra=' rx=".6"'))
     # bond pads with ESD cells behind them
     for i in range(37):
         px = 53 + i * 20.6
@@ -342,6 +354,12 @@ def render(repos, today):
             o += fabric(x, y, w, hue)
         else:
             o += INSIDES[key](x, y, hue)
+        sx = x + 16
+        while sx < x + w - 4:
+            o.append(f'<line x1="{sx}" y1="{y + 1}" x2="{sx}" y2="{y + h - 1}" stroke="#fff" stroke-opacity=".028" stroke-width="2.2"/>')
+            for vy in (y + 3, y + h - 3):
+                o.append(f'<rect x="{sx - 1}" y="{vy - 1}" width="2" height="2" fill="#fff" fill-opacity=".12"/>')
+            sx += 22
         o.append(t(x + 12, y + 19, label, "big"))
         rx = x + 12 + len(label) * 10.2 + 8
         if h >= 100:
@@ -371,7 +389,6 @@ def render(repos, today):
         o.append("</g>")
 
     o.append(f'<g class="sheen"><rect x="40" y="40" width="260" height="{H - 80}" fill="url(#sheen)" transform="skewX(-18)"/></g>')
-    o.append(t(W / 2, H - 18, f"{nrep} REPOS  /  {total} STARS  /  FABBED {JOINED.isoformat()}  /  REV {rev}", "mark", "middle"))
     o.append("</svg>")
     return "\n".join(o) + "\n"
 
