@@ -3,7 +3,7 @@
 
 Every project is a block on the die. A block that saw a push in the last
 ACTIVE_DAYS is powered: its status mark pulses and data moves on its routing.
-The rest are clock gated and hatched over. Standard library only; GITHUB_TOKEN
+The rest are clock gated: powered down and grey. Standard library only; GITHUB_TOKEN
 is optional. The font (Chakra Petch, OFL) is embedded, since images on GitHub
 can't load outside fonts.
 """
@@ -163,6 +163,7 @@ def gpu(x, y, hue):
         cx, cy = x + 12 + (i % 4) * 57, y + 34 + (i // 4) * 40
         o += logic(cx, cy, 52, 36, hue, 20, "cellsA" if i % 2 else "cellsB")
         o += sram(cx + 3, cy + 3, 18, 30, hue)
+        o.append(t(cx + 37, cy + 21, f"SC{i}", "tiny", "middle"))
     o += logic(x + 12, y + 156, 110, 18, hue, 24, "cellsB")
     o.append(t(x + 67, y + 168, "TEXTURE", "tiny", "middle"))
     o += sram(x + 126, y + 156, 112, 18, hue)
@@ -176,7 +177,11 @@ def dsp(x, y, hue):
         o += logic(cx, y + 30, 56, 34, hue, 21)
         for k in range(4):  # MAC lanes
             o.append(r(cx + 4 + k * 13, y + 34, 10, 26, "url(#mac)", f"hsl({hue},22%,50%)", .45))
+        o.append(r(cx + 14, y + 42, 28, 10, "#16151c", extra=' opacity=".85"'))
+        o.append(t(cx + 28, y + 50, f"VEC{i}", "tiny", "middle"))
     o += sram(x + 12, y + 68, 116, 22, hue)
+    o.append(r(x + 56, y + 74, 28, 10, "#16151c", extra=' opacity=".85"'))
+    o.append(t(x + 70, y + 82, "TCM", "tiny", "middle"))
     return o
 
 
@@ -194,6 +199,8 @@ def fabric(x, y, w, hue):
         o.append(f'<line x1="{x + 10}" y1="{yy}" x2="{x + w - 10}" y2="{yy}" stroke="hsl({hue},22%,48%)" stroke-opacity=".5" stroke-width=".8"/>')
     for i in range(7):  # NoC switches
         o += logic(x + 22 + i * 56, y + 26, 22, 30, hue, 25, "cellsB")
+        o.append(r(x + 24 + i * 56, y + 36, 18, 10, "#16151c", extra=' opacity=".85"'))
+        o.append(t(x + 33 + i * 56, y + 44, f"N{i}", "tiny", "middle"))
     o += fingers(x + 2, y + 24, 6, 34, hue)  # memory PHY at each end
     o += fingers(x + w - 8, y + 24, 6, 34, hue)
     return o
@@ -232,6 +239,37 @@ def render_engine(x, y, hue):
         o.append(t(cx + 37.5, y + 44, name, "tiny", "middle"))
         if i < 3:
             o.append(f'<path d="M{cx + 76} {y + 41}h4" stroke="hsl({hue},30%,60%)" stroke-width="1"/>')
+    return o
+
+
+def spiral(x, y, size, turns, color):
+    """A square spiral inductor, outside in."""
+    pts, s, cx, cy = [], size, x, y
+    for _ in range(turns):
+        pts += [(cx, cy), (cx + s, cy), (cx + s, cy + s), (cx + 2.4, cy + s), (cx + 2.4, cy + 2.4)]
+        cx, cy, s = cx + 2.4, cy + 2.4, s - 4.8
+    d = "M" + " L".join(f"{a:.1f} {b:.1f}" for a, b in pts)
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.1" stroke-opacity=".85"/>'
+
+
+def analog_row(x, y):
+    hue, o = 40, []
+    for i in range(2):  # PLLs
+        px = x + i * 74
+        o.append(r(px, y, 68, 20, "hsl(40,14%,15%)", "hsl(40,25%,48%)", .6))
+        o.append(spiral(px + 2, y + 2, 16, 3, "#b89a5c"))
+        o += logic(px + 22, y + 3, 20, 14, hue, 20, "cellsB")
+        o.append(t(px + 55, y + 13, f"PLL{i}", "tiny", "middle"))
+    bx = x + 148
+    o.append(r(bx, y, 56, 20, "hsl(40,14%,15%)", "hsl(40,25%,48%)", .6))
+    for i in range(3):  # matched transistor pairs
+        o.append(r(bx + 3 + i * 8, y + 4, 6, 12, "url(#mac)", "hsl(40,25%,50%)", .5))
+    o.append(t(bx + 42, y + 13, "BGR", "tiny", "middle"))
+    tx = bx + 62
+    o.append(r(tx, y, 56, 20, "hsl(40,14%,15%)", "hsl(40,25%,48%)", .6))
+    for i in range(3):
+        o.append(f'<rect x="{tx + 4 + i * 6}" y="{y + 6}" width="4" height="8" fill="none" stroke="hsl(40,30%,58%)" stroke-opacity=".7" stroke-width=".6"/>')
+    o.append(t(tx + 42, y + 13, "TSENS", "tiny", "middle"))
     return o
 
 
@@ -275,7 +313,8 @@ def render(repos, today):
         '<pattern id="mac" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff" fill-opacity=".08"/><rect x="1" y="1" width="2" height="2" fill="#fff" fill-opacity=".1"/></pattern>',
         '<pattern id="rom" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="#fff" fill-opacity=".18"/></pattern>',
         '<pattern id="fill" width="30" height="6" patternUnits="userSpaceOnUse"><rect y="1" width="13" height="4" fill="#fff" fill-opacity=".025"/><rect x="15" y="1" width="6" height="4" fill="#fff" fill-opacity=".04"/><rect x="23" y="1" width="6" height="4" fill="#fff" fill-opacity=".02"/></pattern>',
-        '<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0c0c11" fill-opacity=".7"/></pattern>',
+        '<filter id="gate" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".1"/>'
+        '<feComponentTransfer><feFuncR type="linear" slope=".78"/><feFuncG type="linear" slope=".78"/><feFuncB type="linear" slope=".82"/></feComponentTransfer></filter>',
         '<linearGradient id="si" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17171d"/><stop offset=".55" stop-color="#1b1a21"/><stop offset="1" stop-color="#141419"/></linearGradient>',
         '<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".045"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>',
         "</defs>",
@@ -338,6 +377,7 @@ def render(repos, today):
         o.append(r(round(fx), round(fy), rnd.choice([4, 6, 8]), 3, "#fff", extra=' fill-opacity=".035"'))
 
     o.append(t(70, 80, f"{USER.upper()}  N6-{rev}", "mark"))
+    o += analog_row(262, 67)
     o.append(t(W - 70, 80, "OPTIMIZATION IS LIFE", "mark", "end"))
 
     hue_of = {b[0]: b[8] for b in BLOCKS}
@@ -347,8 +387,8 @@ def render(repos, today):
     for key, names, label, role, x, y, w, h, hue in BLOCKS:
         stars, last = st[key]
         lit = on[key]
-        o.append("<g>")
-        o.append(r(x, y, w, h, f"hsl({hue},16%,{19 if lit else 15}%)", f"hsl({hue},20%,{50 if lit else 38}%)", .75, .8))
+        o.append("<g>" if lit else '<g filter="url(#gate)">')
+        o.append(r(x, y, w, h, f"hsl({hue},16%,{19 if lit else 17}%)", f"hsl({hue},20%,{50 if lit else 38}%)", .75, .8))
         o.append(r(x, y, w, h, "url(#cellsA)", extra=' opacity=".6"'))
         if key == "fab":
             o += fabric(x, y, w, hue)
@@ -378,7 +418,6 @@ def render(repos, today):
             o.append(t(x + 12, sy, "  /  ".join(bits), "st"))
             o.append(r(x + w - 18, y + 11, 7, 7, f"hsl({hue},35%,66%)", extra=' class="pwr"'))
         else:
-            o.append(r(x, y, w, h, "url(#hatch)"))
             idle = f"idle {ago(last).replace(' ago', '')}" if last is not None else "idle"
             o.append(t(x + 12, sy, idle, "gated"))
             if w < 150:

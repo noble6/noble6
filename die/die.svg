@@ -8,7 +8,7 @@
 <pattern id="mac" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff" fill-opacity=".08"/><rect x="1" y="1" width="2" height="2" fill="#fff" fill-opacity=".1"/></pattern>
 <pattern id="rom" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="#fff" fill-opacity=".18"/></pattern>
 <pattern id="fill" width="30" height="6" patternUnits="userSpaceOnUse"><rect y="1" width="13" height="4" fill="#fff" fill-opacity=".025"/><rect x="15" y="1" width="6" height="4" fill="#fff" fill-opacity=".04"/><rect x="23" y="1" width="6" height="4" fill="#fff" fill-opacity=".02"/></pattern>
-<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0c0c11" fill-opacity=".7"/></pattern>
+<filter id="gate" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".1"/><feComponentTransfer><feFuncR type="linear" slope=".78"/><feFuncG type="linear" slope=".78"/><feFuncB type="linear" slope=".82"/></feComponentTransfer></filter>
 <linearGradient id="si" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17171d"/><stop offset=".55" stop-color="#1b1a21"/><stop offset="1" stop-color="#141419"/></linearGradient>
 <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".045"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
@@ -572,6 +572,26 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="583" y="93" width="4" height="3" fill="#fff" fill-opacity=".035"/>
 <rect x="567" y="116" width="4" height="3" fill="#fff" fill-opacity=".035"/>
 <text x="70" y="80" class="mark">NOBLE6  N6-1165</text>
+<rect x="262" y="67" width="68" height="20" fill="hsl(40,14%,15%)" stroke="hsl(40,25%,48%)" stroke-opacity="0.6" stroke-width="0.6"/>
+<path d="M264.0 69.0 L280.0 69.0 L280.0 85.0 L266.4 85.0 L266.4 71.4 L266.4 71.4 L277.6 71.4 L277.6 82.6 L268.8 82.6 L268.8 73.8 L268.8 73.8 L275.2 73.8 L275.2 80.2 L271.2 80.2 L271.2 76.2" fill="none" stroke="#b89a5c" stroke-width="1.1" stroke-opacity=".85"/>
+<rect x="284" y="70" width="20" height="14" fill="hsl(40,18%,20%)" stroke="hsl(40,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
+<rect x="284" y="70" width="20" height="14" fill="url(#cellsB)"/>
+<text x="317" y="80" class="tiny" text-anchor="middle">PLL0</text>
+<rect x="336" y="67" width="68" height="20" fill="hsl(40,14%,15%)" stroke="hsl(40,25%,48%)" stroke-opacity="0.6" stroke-width="0.6"/>
+<path d="M338.0 69.0 L354.0 69.0 L354.0 85.0 L340.4 85.0 L340.4 71.4 L340.4 71.4 L351.6 71.4 L351.6 82.6 L342.8 82.6 L342.8 73.8 L342.8 73.8 L349.2 73.8 L349.2 80.2 L345.2 80.2 L345.2 76.2" fill="none" stroke="#b89a5c" stroke-width="1.1" stroke-opacity=".85"/>
+<rect x="358" y="70" width="20" height="14" fill="hsl(40,18%,20%)" stroke="hsl(40,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
+<rect x="358" y="70" width="20" height="14" fill="url(#cellsB)"/>
+<text x="391" y="80" class="tiny" text-anchor="middle">PLL1</text>
+<rect x="410" y="67" width="56" height="20" fill="hsl(40,14%,15%)" stroke="hsl(40,25%,48%)" stroke-opacity="0.6" stroke-width="0.6"/>
+<rect x="413" y="71" width="6" height="12" fill="url(#mac)" stroke="hsl(40,25%,50%)" stroke-opacity="0.5" stroke-width="0.6"/>
+<rect x="421" y="71" width="6" height="12" fill="url(#mac)" stroke="hsl(40,25%,50%)" stroke-opacity="0.5" stroke-width="0.6"/>
+<rect x="429" y="71" width="6" height="12" fill="url(#mac)" stroke="hsl(40,25%,50%)" stroke-opacity="0.5" stroke-width="0.6"/>
+<text x="452" y="80" class="tiny" text-anchor="middle">BGR</text>
+<rect x="472" y="67" width="56" height="20" fill="hsl(40,14%,15%)" stroke="hsl(40,25%,48%)" stroke-opacity="0.6" stroke-width="0.6"/>
+<rect x="476" y="73" width="4" height="8" fill="none" stroke="hsl(40,30%,58%)" stroke-opacity=".7" stroke-width=".6"/>
+<rect x="482" y="73" width="4" height="8" fill="none" stroke="hsl(40,30%,58%)" stroke-opacity=".7" stroke-width=".6"/>
+<rect x="488" y="73" width="4" height="8" fill="none" stroke="hsl(40,30%,58%)" stroke-opacity=".7" stroke-width=".6"/>
+<text x="514" y="80" class="tiny" text-anchor="middle">TSENS</text>
 <text x="790" y="80" class="mark" text-anchor="end">OPTIMIZATION IS LIFE</text>
 <line x1="185.7" y1="302" x2="185.7" y2="317" stroke="#8a7350" stroke-opacity=".55" stroke-width=".8"/>
 <line x1="188.3" y1="302" x2="188.3" y2="317" stroke="#8a7350" stroke-opacity=".55" stroke-width=".8"/>
@@ -634,6 +654,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <line x1="490" y1="341.5" x2="505" y2="341.5" stroke="#8a7350" stroke-opacity=".55" stroke-width=".8"/>
 <line x1="490" y1="344.1" x2="505" y2="344.1" stroke="#8a7350" stroke-opacity=".55" stroke-width=".8"/>
 <line x1="490" y1="346.7" x2="505" y2="346.7" stroke="#8a7350" stroke-opacity=".55" stroke-width=".8"/>
+<line x1="490" y1="335" x2="505" y2="335" class="data" stroke="hsl(14,35%,72%)"/>
 <line x1="650" y1="397.4" x2="470" y2="397.4" stroke="#8a7350" stroke-opacity=".55" stroke-width=".8"/>
 <line x1="650" y1="400" x2="470" y2="400" stroke="#8a7350" stroke-opacity=".55" stroke-width=".8"/>
 <line x1="650" y1="402.6" x2="470" y2="402.6" stroke="#8a7350" stroke-opacity=".55" stroke-width=".8"/>
@@ -817,72 +838,84 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="405" y="130" width="12" height="24" fill="url(#bits)"/>
 <rect x="401" y="130" width="3" height="28" fill="url(#dec)"/>
 <rect x="405" y="155" width="12" height="3" fill="url(#amp)"/>
+<text x="434" y="147" class="tiny" text-anchor="middle">SC0</text>
 <rect x="454" y="126" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="454" y="126" width="52" height="36" fill="url(#cellsA)"/>
 <rect x="457" y="129" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="462" y="130" width="12" height="24" fill="url(#bits)"/>
 <rect x="458" y="130" width="3" height="28" fill="url(#dec)"/>
 <rect x="462" y="155" width="12" height="3" fill="url(#amp)"/>
+<text x="491" y="147" class="tiny" text-anchor="middle">SC1</text>
 <rect x="511" y="126" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="511" y="126" width="52" height="36" fill="url(#cellsB)"/>
 <rect x="514" y="129" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="519" y="130" width="12" height="24" fill="url(#bits)"/>
 <rect x="515" y="130" width="3" height="28" fill="url(#dec)"/>
 <rect x="519" y="155" width="12" height="3" fill="url(#amp)"/>
+<text x="548" y="147" class="tiny" text-anchor="middle">SC2</text>
 <rect x="568" y="126" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="568" y="126" width="52" height="36" fill="url(#cellsA)"/>
 <rect x="571" y="129" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="576" y="130" width="12" height="24" fill="url(#bits)"/>
 <rect x="572" y="130" width="3" height="28" fill="url(#dec)"/>
 <rect x="576" y="155" width="12" height="3" fill="url(#amp)"/>
+<text x="605" y="147" class="tiny" text-anchor="middle">SC3</text>
 <rect x="397" y="166" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="397" y="166" width="52" height="36" fill="url(#cellsB)"/>
 <rect x="400" y="169" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="405" y="170" width="12" height="24" fill="url(#bits)"/>
 <rect x="401" y="170" width="3" height="28" fill="url(#dec)"/>
 <rect x="405" y="195" width="12" height="3" fill="url(#amp)"/>
+<text x="434" y="187" class="tiny" text-anchor="middle">SC4</text>
 <rect x="454" y="166" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="454" y="166" width="52" height="36" fill="url(#cellsA)"/>
 <rect x="457" y="169" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="462" y="170" width="12" height="24" fill="url(#bits)"/>
 <rect x="458" y="170" width="3" height="28" fill="url(#dec)"/>
 <rect x="462" y="195" width="12" height="3" fill="url(#amp)"/>
+<text x="491" y="187" class="tiny" text-anchor="middle">SC5</text>
 <rect x="511" y="166" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="511" y="166" width="52" height="36" fill="url(#cellsB)"/>
 <rect x="514" y="169" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="519" y="170" width="12" height="24" fill="url(#bits)"/>
 <rect x="515" y="170" width="3" height="28" fill="url(#dec)"/>
 <rect x="519" y="195" width="12" height="3" fill="url(#amp)"/>
+<text x="548" y="187" class="tiny" text-anchor="middle">SC6</text>
 <rect x="568" y="166" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="568" y="166" width="52" height="36" fill="url(#cellsA)"/>
 <rect x="571" y="169" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="576" y="170" width="12" height="24" fill="url(#bits)"/>
 <rect x="572" y="170" width="3" height="28" fill="url(#dec)"/>
 <rect x="576" y="195" width="12" height="3" fill="url(#amp)"/>
+<text x="605" y="187" class="tiny" text-anchor="middle">SC7</text>
 <rect x="397" y="206" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="397" y="206" width="52" height="36" fill="url(#cellsB)"/>
 <rect x="400" y="209" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="405" y="210" width="12" height="24" fill="url(#bits)"/>
 <rect x="401" y="210" width="3" height="28" fill="url(#dec)"/>
 <rect x="405" y="235" width="12" height="3" fill="url(#amp)"/>
+<text x="434" y="227" class="tiny" text-anchor="middle">SC8</text>
 <rect x="454" y="206" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="454" y="206" width="52" height="36" fill="url(#cellsA)"/>
 <rect x="457" y="209" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="462" y="210" width="12" height="24" fill="url(#bits)"/>
 <rect x="458" y="210" width="3" height="28" fill="url(#dec)"/>
 <rect x="462" y="235" width="12" height="3" fill="url(#amp)"/>
+<text x="491" y="227" class="tiny" text-anchor="middle">SC9</text>
 <rect x="511" y="206" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="511" y="206" width="52" height="36" fill="url(#cellsB)"/>
 <rect x="514" y="209" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="519" y="210" width="12" height="24" fill="url(#bits)"/>
 <rect x="515" y="210" width="3" height="28" fill="url(#dec)"/>
 <rect x="519" y="235" width="12" height="3" fill="url(#amp)"/>
+<text x="548" y="227" class="tiny" text-anchor="middle">SC10</text>
 <rect x="568" y="206" width="52" height="36" fill="hsl(198,18%,20%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="568" y="206" width="52" height="36" fill="url(#cellsA)"/>
 <rect x="571" y="209" width="18" height="30" fill="hsl(198,16%,14%)" stroke="hsl(198,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="576" y="210" width="12" height="24" fill="url(#bits)"/>
 <rect x="572" y="210" width="3" height="28" fill="url(#dec)"/>
 <rect x="576" y="235" width="12" height="3" fill="url(#amp)"/>
+<text x="605" y="227" class="tiny" text-anchor="middle">SC11</text>
 <rect x="397" y="248" width="110" height="18" fill="hsl(198,18%,24%)" stroke="hsl(198,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="397" y="248" width="110" height="18" fill="url(#cellsB)"/>
 <text x="452" y="260" class="tiny" text-anchor="middle">TEXTURE</text>
@@ -937,16 +970,22 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="679" y="126" width="10" height="26" fill="url(#mac)" stroke="hsl(338,22%,50%)" stroke-opacity="0.45" stroke-width="0.6"/>
 <rect x="692" y="126" width="10" height="26" fill="url(#mac)" stroke="hsl(338,22%,50%)" stroke-opacity="0.45" stroke-width="0.6"/>
 <rect x="705" y="126" width="10" height="26" fill="url(#mac)" stroke="hsl(338,22%,50%)" stroke-opacity="0.45" stroke-width="0.6"/>
+<rect x="676" y="134" width="28" height="10" fill="#16151c" opacity=".85"/>
+<text x="690" y="142" class="tiny" text-anchor="middle">VEC0</text>
 <rect x="722" y="122" width="56" height="34" fill="hsl(338,18%,21%)" stroke="hsl(338,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="722" y="122" width="56" height="34" fill="url(#cellsA)"/>
 <rect x="726" y="126" width="10" height="26" fill="url(#mac)" stroke="hsl(338,22%,50%)" stroke-opacity="0.45" stroke-width="0.6"/>
 <rect x="739" y="126" width="10" height="26" fill="url(#mac)" stroke="hsl(338,22%,50%)" stroke-opacity="0.45" stroke-width="0.6"/>
 <rect x="752" y="126" width="10" height="26" fill="url(#mac)" stroke="hsl(338,22%,50%)" stroke-opacity="0.45" stroke-width="0.6"/>
 <rect x="765" y="126" width="10" height="26" fill="url(#mac)" stroke="hsl(338,22%,50%)" stroke-opacity="0.45" stroke-width="0.6"/>
+<rect x="736" y="134" width="28" height="10" fill="#16151c" opacity=".85"/>
+<text x="750" y="142" class="tiny" text-anchor="middle">VEC1</text>
 <rect x="662" y="160" width="116" height="22" fill="hsl(338,16%,14%)" stroke="hsl(338,20%,52%)" stroke-opacity="0.55" stroke-width="0.6"/>
 <rect x="667" y="161" width="110" height="16" fill="url(#bits)"/>
 <rect x="663" y="161" width="3" height="20" fill="url(#dec)"/>
 <rect x="667" y="178" width="110" height="3" fill="url(#amp)"/>
+<rect x="706" y="166" width="28" height="10" fill="#16151c" opacity=".85"/>
+<text x="720" y="174" class="tiny" text-anchor="middle">TCM</text>
 <line x1="666" y1="93" x2="666" y2="221" stroke="#fff" stroke-opacity=".028" stroke-width="2.2"/>
 <rect x="665" y="94" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <rect x="665" y="218" width="2" height="2" fill="#fff" fill-opacity=".12"/>
@@ -970,8 +1009,8 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <text x="662" y="214" class="st">11 stars  /  pushed today</text>
 <rect x="772" y="103" width="7" height="7" fill="hsl(338,35%,66%)" class="pwr"/>
 </g>
-<g>
-<rect x="650" y="232" width="140" height="70" fill="hsl(42,16%,15%)" stroke="hsl(42,20%,38%)" stroke-opacity="0.75" stroke-width="0.8"/>
+<g filter="url(#gate)">
+<rect x="650" y="232" width="140" height="70" fill="hsl(42,16%,17%)" stroke="hsl(42,20%,38%)" stroke-opacity="0.75" stroke-width="0.8"/>
 <rect x="650" y="232" width="140" height="70" fill="url(#cellsA)" opacity=".6"/>
 <rect x="662" y="269" width="26" height="18" fill="hsl(42,20%,17%)" stroke="hsl(42,25%,50%)" stroke-opacity="0.6" stroke-width="0.6"/>
 <line x1="664" y1="271" x2="664" y2="285" stroke="hsl(42,22%,46%)" stroke-opacity=".55" stroke-width=".7"/>
@@ -1045,7 +1084,6 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="775" y="298" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="662" y="251" class="big">BATMAN</text>
 <text x="662" y="264" class="role">PMIC</text>
-<rect x="650" y="232" width="140" height="70" fill="url(#hatch)"/>
 <text x="662" y="294" class="gated">idle 4 months</text>
 <text x="780" y="294" class="tiny" text-anchor="end">CLK GATED</text>
 <rect x="772" y="243" width="7" height="7" fill="none" stroke="#6e6a7c" stroke-opacity="1" stroke-width="0.9"/>
@@ -1063,18 +1101,32 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <line x1="80" y1="368" x2="480" y2="368" stroke="hsl(158,22%,48%)" stroke-opacity=".5" stroke-width=".8"/>
 <rect x="92" y="343" width="22" height="30" fill="hsl(158,18%,25%)" stroke="hsl(158,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="92" y="343" width="22" height="30" fill="url(#cellsB)"/>
+<rect x="94" y="353" width="18" height="10" fill="#16151c" opacity=".85"/>
+<text x="103" y="361" class="tiny" text-anchor="middle">N0</text>
 <rect x="148" y="343" width="22" height="30" fill="hsl(158,18%,25%)" stroke="hsl(158,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="148" y="343" width="22" height="30" fill="url(#cellsB)"/>
+<rect x="150" y="353" width="18" height="10" fill="#16151c" opacity=".85"/>
+<text x="159" y="361" class="tiny" text-anchor="middle">N1</text>
 <rect x="204" y="343" width="22" height="30" fill="hsl(158,18%,25%)" stroke="hsl(158,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="204" y="343" width="22" height="30" fill="url(#cellsB)"/>
+<rect x="206" y="353" width="18" height="10" fill="#16151c" opacity=".85"/>
+<text x="215" y="361" class="tiny" text-anchor="middle">N2</text>
 <rect x="260" y="343" width="22" height="30" fill="hsl(158,18%,25%)" stroke="hsl(158,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="260" y="343" width="22" height="30" fill="url(#cellsB)"/>
+<rect x="262" y="353" width="18" height="10" fill="#16151c" opacity=".85"/>
+<text x="271" y="361" class="tiny" text-anchor="middle">N3</text>
 <rect x="316" y="343" width="22" height="30" fill="hsl(158,18%,25%)" stroke="hsl(158,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="316" y="343" width="22" height="30" fill="url(#cellsB)"/>
+<rect x="318" y="353" width="18" height="10" fill="#16151c" opacity=".85"/>
+<text x="327" y="361" class="tiny" text-anchor="middle">N4</text>
 <rect x="372" y="343" width="22" height="30" fill="hsl(158,18%,25%)" stroke="hsl(158,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="372" y="343" width="22" height="30" fill="url(#cellsB)"/>
+<rect x="374" y="353" width="18" height="10" fill="#16151c" opacity=".85"/>
+<text x="383" y="361" class="tiny" text-anchor="middle">N5</text>
 <rect x="428" y="343" width="22" height="30" fill="hsl(158,18%,25%)" stroke="hsl(158,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="428" y="343" width="22" height="30" fill="url(#cellsB)"/>
+<rect x="430" y="353" width="18" height="10" fill="#16151c" opacity=".85"/>
+<text x="439" y="361" class="tiny" text-anchor="middle">N6</text>
 <rect x="72" y="341" width="6" height="34" fill="hsl(158,20%,17%)" stroke="hsl(158,25%,50%)" stroke-opacity="0.6" stroke-width="0.6"/>
 <line x1="74" y1="343" x2="74" y2="373" stroke="hsl(158,22%,46%)" stroke-opacity=".55" stroke-width=".7"/>
 <line x1="76" y1="343" x2="76" y2="373" stroke="hsl(158,22%,46%)" stroke-opacity=".55" stroke-width=".7"/>
@@ -1144,7 +1196,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="472" y="328" width="7" height="7" fill="hsl(158,35%,66%)" class="pwr"/>
 </g>
 <g>
-<rect x="505" y="317" width="130" height="80" fill="hsl(14,16%,15%)" stroke="hsl(14,20%,38%)" stroke-opacity="0.75" stroke-width="0.8"/>
+<rect x="505" y="317" width="130" height="80" fill="hsl(14,16%,19%)" stroke="hsl(14,20%,50%)" stroke-opacity="0.75" stroke-width="0.8"/>
 <rect x="505" y="317" width="130" height="80" fill="url(#cellsA)" opacity=".6"/>
 <rect x="517" y="357" width="40" height="22" fill="hsl(14,20%,17%)" stroke="hsl(14,25%,50%)" stroke-opacity="0.6" stroke-width="0.6"/>
 <line x1="519" y1="359" x2="519" y2="377" stroke="hsl(14,22%,46%)" stroke-opacity=".55" stroke-width=".7"/>
@@ -1186,10 +1238,8 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="608" y="393" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="517" y="336" class="big">EMBER</text>
 <text x="517" y="349" class="role">POWER / THERMAL</text>
-<rect x="505" y="317" width="130" height="80" fill="url(#hatch)"/>
-<text x="517" y="389" class="gated">idle 47 days</text>
-<text x="625" y="389" class="tiny" text-anchor="end">CLK GATED</text>
-<rect x="617" y="328" width="7" height="7" fill="none" stroke="#6e6a7c" stroke-opacity="1" stroke-width="0.9"/>
+<text x="517" y="389" class="st">1 star  /  pushed today</text>
+<rect x="617" y="328" width="7" height="7" fill="hsl(14,35%,66%)" class="pwr"/>
 </g>
 <g>
 <rect x="650" y="317" width="140" height="167" fill="hsl(214,16%,19%)" stroke="hsl(214,20%,50%)" stroke-opacity="0.75" stroke-width="0.8"/>
@@ -1338,8 +1388,8 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <text x="82" y="476" class="st">pushed 11 days ago</text>
 <rect x="257" y="423" width="7" height="7" fill="hsl(92,35%,66%)" class="pwr"/>
 </g>
-<g>
-<rect x="290" y="412" width="345" height="72" fill="hsl(28,16%,15%)" stroke="hsl(28,20%,38%)" stroke-opacity="0.75" stroke-width="0.8"/>
+<g filter="url(#gate)">
+<rect x="290" y="412" width="345" height="72" fill="hsl(28,16%,17%)" stroke="hsl(28,20%,38%)" stroke-opacity="0.75" stroke-width="0.8"/>
 <rect x="290" y="412" width="345" height="72" fill="url(#cellsA)" opacity=".6"/>
 <rect x="302" y="440" width="75" height="26" fill="hsl(28,18%,21%)" stroke="hsl(28,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
 <rect x="302" y="440" width="75" height="26" fill="url(#cellsB)"/>
@@ -1403,7 +1453,6 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="613" y="480" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="302" y="431" class="big">ORANGE</text>
 <text x="371.2" y="431" class="role">RENDER ENGINE</text>
-<rect x="290" y="412" width="345" height="72" fill="url(#hatch)"/>
 <text x="302" y="476" class="gated">idle 7 months</text>
 <text x="611" y="430" class="tiny" text-anchor="end">CLK GATED</text>
 <rect x="617" y="423" width="7" height="7" fill="none" stroke="#6e6a7c" stroke-opacity="1" stroke-width="0.9"/>
