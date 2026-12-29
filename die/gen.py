@@ -2,43 +2,49 @@
 """Write die.svg: the profile as the floorplan of a chip.
 
 Every project is a block on the die. A block that saw a push in the last
-ACTIVE_DAYS is powered (lit, its LED pulses, data runs on its bus). The rest
-are clock gated (dimmed). Standard library only; GITHUB_TOKEN is optional.
+ACTIVE_DAYS is powered: its status mark pulses and data moves on its routing.
+The rest are clock gated and hatched over. Standard library only; GITHUB_TOKEN
+is optional. The font (Chakra Petch, OFL) is embedded, since images on GitHub
+can't load outside fonts.
 """
+import base64
 import datetime
 import json
 import os
+import random
 import urllib.request
 from xml.sax.saxutils import escape
 
 USER = "noble6"
 JOINED = datetime.date(2023, 10, 21)
 ACTIVE_DAYS = 14
+HERE = os.path.dirname(os.path.abspath(__file__))
+W, H = 860, 540
 
 # key, repos it reads, label, role, x, y, w, h, hue
 BLOCKS = [
     ("cpu", ["toffee_kernel_xiaomi_ruan", "kernel_xiaomi_ruan-modules", "device_xiaomi_ruan-6.6"],
-     "TOFFEE", "CPU CLUSTER / LINUX 6.6", 70, 92, 300, 200, 268),
-    ("gpu", ["strand-blur"], "STRAND-BLUR", "SHADER ARRAY", 385, 92, 250, 200, 190),
-    ("dsp", ["resona", "resona-android"], "RESONA", "AUDIO DSP", 650, 92, 140, 125, 330),
-    ("pmic", ["BATman"], "BATMAN", "PMIC", 650, 227, 140, 65, 45),
-    ("fab", ["strand"], "STRAND", "MEMORY FABRIC", 70, 307, 420, 68, 160),
-    ("pmu", ["ember-radeon"], "EMBER", "POWER / THERMAL", 505, 307, 130, 68, 15),
-    ("io", ["canon-universal-driver"], "CANON", "I/O HUB", 650, 307, 140, 143, 210),
-    ("boot", ["nura-ruan"], "NURA", "BOOT ROM / MAINLINE", 70, 390, 205, 60, 120),
-    ("rend", ["Orange-GameEngine"], "ORANGE", "RENDER ENGINE", 290, 390, 345, 60, 28),
+     "TOFFEE", "CPU CLUSTER / LINUX 6.6", 70, 92, 300, 210, 258),
+    ("gpu", ["strand-blur"], "STRAND-BLUR", "SHADER ARRAY", 385, 92, 250, 210, 198),
+    ("dsp", ["resona", "resona-android"], "RESONA", "AUDIO DSP", 650, 92, 140, 130, 338),
+    ("pmic", ["BATman"], "BATMAN", "PMIC", 650, 232, 140, 70, 42),
+    ("fab", ["strand"], "STRAND", "MEMORY FABRIC", 70, 317, 420, 80, 158),
+    ("pmu", ["ember-radeon"], "EMBER", "POWER / THERMAL", 505, 317, 130, 80, 14),
+    ("io", ["canon-universal-driver"], "CANON", "I/O HUB", 650, 317, 140, 167, 214),
+    ("boot", ["nura-ruan"], "NURA", "BOOT ROM", 70, 412, 205, 72, 92),
+    ("rend", ["Orange-GameEngine"], "ORANGE", "RENDER ENGINE", 290, 412, 345, 72, 28),
 ]
 
-# bus segments: (block it belongs to, polyline points)
-BUSES = [
-    ("cpu", [(220, 292), (220, 307)]),
-    ("gpu", [(510, 292), (510, 300), (470, 300), (470, 307)]),
-    ("dsp", [(720, 217), (720, 222), (642, 222), (642, 330), (635, 330)]),
-    ("pmu", [(490, 341), (505, 341)]),
-    ("io", [(635, 365), (650, 365)]),
-    ("boot", [(172, 375), (172, 390)]),
-    ("rend", [(400, 375), (400, 390)]),
-    ("pmic", [(650, 260), (643, 260)]),
+# routing channels: block, list of straight runs (x1, y1, x2, y2), wires per run
+ROUTES = [
+    ("cpu", [(200, 302, 200, 317)], 12),
+    ("gpu", [(420, 302, 420, 317)], 12),
+    ("dsp", [(650, 150, 638, 150), (638, 150, 638, 357), (638, 357, 635, 357)], 4),
+    ("pmic", [(700, 222, 700, 232)], 10),
+    ("pmu", [(490, 335, 505, 335)], 10),
+    ("io", [(650, 400, 470, 400), (470, 400, 470, 397)], 3),
+    ("boot", [(140, 397, 140, 412)], 12),
+    ("rend", [(370, 397, 370, 412)], 14),
 ]
 
 
@@ -68,7 +74,6 @@ def ago(days):
 
 
 def stats(repos, today):
-    """Per block: stars, days since the last push (None if unknown)."""
     by = {x["name"]: x for x in repos or []}
     out = {}
     for key, names, *_ in BLOCKS:
@@ -84,141 +89,294 @@ def stats(repos, today):
     return out
 
 
+def font_face(name, weight):
+    with open(os.path.join(HERE, "fonts", f"ChakraPetch-{name}.woff2"), "rb") as f:
+        b = base64.b64encode(f.read()).decode()
+    return (f"@font-face{{font-family:'Chakra Petch';font-weight:{weight};"
+            f"src:url(data:font/woff2;base64,{b}) format('woff2')}}")
+
+
 def t(x, y, s, cls, anchor="start"):
     a = f' text-anchor="{anchor}"' if anchor != "start" else ""
-    return f'<text x="{x}" y="{y}" class="{cls}"{a}>{escape(s)}</text>'
+    return f'<text x="{x:g}" y="{y:g}" class="{cls}"{a}>{escape(s)}</text>'
 
 
-def cpu_cores(x, y, hue, on):
-    """Two big cores, six small ones and a shared cache strip."""
-    o = []
-    f = f"hsl({hue},45%,{30 if on else 18}%)"
-    for i in range(2):
-        o.append(f'<rect x="{x + 12 + i * 74}" y="{y + 34}" width="66" height="82" rx="3" fill="{f}" stroke="hsl({hue},60%,55%)" stroke-opacity=".5"/>')
-        o.append(t(x + 45 + i * 74, y + 80, "BIG", "core", "middle"))
-    for i in range(6):
-        cx, cy = x + 166 + (i % 3) * 42, y + 34 + (i // 3) * 43
-        o.append(f'<rect x="{cx}" y="{cy}" width="36" height="39" rx="2" fill="{f}" stroke="hsl({hue},60%,55%)" stroke-opacity=".4"/>')
-    o.append(f'<rect x="{x + 12}" y="{y + 124}" width="276" height="22" rx="2" fill="url(#sram)" stroke="hsl({hue},60%,55%)" stroke-opacity=".35"/>')
-    o.append(t(x + 150, y + 139, "SHARED CACHE", "core", "middle"))
+def r(x, y, w, h, fill, stroke=None, so=1.0, sw=0.6, extra=""):
+    s = f' stroke="{stroke}" stroke-opacity="{so:g}" stroke-width="{sw:g}"' if stroke else ""
+    return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{fill}"{s}{extra}/>'
+
+
+# ---- building blocks of a die shot -----------------------------------------
+
+def sram(x, y, w, h, hue):
+    """An SRAM macro: bitcell array, row decoder on the left, sense amps below."""
+    edge = f"hsl({hue},20%,52%)"
+    return [
+        r(x, y, w, h, f"hsl({hue},16%,14%)", edge, .55),
+        r(x + 5, y + 1, w - 6, h - 6, "url(#bits)"),
+        r(x + 1, y + 1, 3, h - 2, "url(#dec)"),
+        r(x + 5, y + h - 4, w - 6, 3, "url(#amp)"),
+    ]
+
+
+def logic(x, y, w, h, hue, light=20, pat="cellsA"):
+    return [
+        r(x, y, w, h, f"hsl({hue},18%,{light}%)", f"hsl({hue},22%,48%)", .5),
+        r(x, y, w, h, f"url(#{pat})"),
+    ]
+
+
+def fingers(x, y, w, h, hue, step=2):
+    """Power device: long parallel fingers, as in converters and LDOs."""
+    o = [r(x, y, w, h, f"hsl({hue},20%,17%)", f"hsl({hue},25%,50%)", .6)]
+    i = x + 2
+    while i < x + w - 1:
+        o.append(f'<line x1="{i:g}" y1="{y + 2:g}" x2="{i:g}" y2="{y + h - 2:g}" stroke="hsl({hue},22%,46%)" stroke-opacity=".55" stroke-width=".7"/>')
+        i += step
     return o
 
 
-def shader_array(x, y, hue, on):
+def cpu(x, y, hue):
     o = []
-    f = f"hsl({hue},45%,{28 if on else 17}%)"
+    for i in range(2):  # big cores: L1 on top, vector unit, logic
+        cx, cy, cw, ch = x + 12 + i * 76, y + 34, 70, 100
+        o += logic(cx, cy, cw, ch, hue, 21)
+        o += sram(cx + 4, cy + 4, cw - 8, 20, hue)
+        o += logic(cx + 4, cy + 28, 30, 30, hue, 25, "cellsB")
+        o += sram(cx + 38, cy + 28, 28, 30, hue)
+        o.append(t(cx + cw / 2, cy + ch - 8, f"BIG {i}", "tiny", "middle"))
+    for i in range(6):  # little cores
+        cx, cy = x + 168 + (i % 3) * 42, y + 34 + (i // 3) * 51
+        o += logic(cx, cy, 37, 47, hue, 20, "cellsB")
+        o += sram(cx + 3, cy + 3, 31, 12, hue)
+        o.append(t(cx + 18.5, cy + 40, f"LT{i}", "tiny", "middle"))
+    for i in range(4):  # shared cache, four slices
+        o += sram(x + 12 + i * 70, y + 142, 66, 30, hue)
+        o.append(r(x + 37 + i * 70, y + 151, 16, 10, "#16151c", extra=' opacity=".85"'))
+        o.append(t(x + 45 + i * 70, y + 159, f"L3.{i}", "tiny", "middle"))
+    return o
+
+
+def gpu(x, y, hue):
+    o = []
     for i in range(12):
-        cx, cy = x + 12 + (i % 4) * 57, y + 34 + (i // 4) * 38
-        o.append(f'<rect x="{cx}" y="{cy}" width="51" height="32" rx="2" fill="{f}" stroke="hsl({hue},60%,55%)" stroke-opacity=".4"/>')
+        cx, cy = x + 12 + (i % 4) * 57, y + 34 + (i // 4) * 40
+        o += logic(cx, cy, 52, 36, hue, 20, "cellsA" if i % 2 else "cellsB")
+        o += sram(cx + 3, cy + 3, 18, 30, hue)
+    o += logic(x + 12, y + 156, 110, 18, hue, 24, "cellsB")
+    o.append(t(x + 67, y + 168, "TEXTURE", "tiny", "middle"))
+    o += sram(x + 126, y + 156, 112, 18, hue)
+    return o
+
+
+def dsp(x, y, hue):
+    o = []
+    for i in range(2):
+        cx = x + 12 + i * 60
+        o += logic(cx, y + 30, 56, 34, hue, 21)
+        for k in range(4):  # MAC lanes
+            o.append(r(cx + 4 + k * 13, y + 34, 10, 26, "url(#mac)", f"hsl({hue},22%,50%)", .45))
+    o += sram(x + 12, y + 68, 116, 22, hue)
+    return o
+
+
+def pmic(x, y, hue):
+    o = []
+    for i in range(4):
+        o += fingers(x + 12 + i * 30, y + 37, 26, 18, hue)
+    return o
+
+
+def fabric(x, y, w, hue):
+    o = []
+    for k in range(8):  # crossbar lanes
+        yy = y + 30 + k * 3
+        o.append(f'<line x1="{x + 10}" y1="{yy}" x2="{x + w - 10}" y2="{yy}" stroke="hsl({hue},22%,48%)" stroke-opacity=".5" stroke-width=".8"/>')
+    for i in range(7):  # NoC switches
+        o += logic(x + 22 + i * 56, y + 26, 22, 30, hue, 25, "cellsB")
+    o += fingers(x + 2, y + 24, 6, 34, hue)  # memory PHY at each end
+    o += fingers(x + w - 8, y + 24, 6, 34, hue)
+    return o
+
+
+def pmu(x, y, hue):
+    o = fingers(x + 12, y + 40, 40, 22, hue, 2.5)
+    o += sram(x + 56, y + 40, 30, 22, hue)
+    for i in range(3):  # thermal sensors
+        o.append(f'<rect x="{x + 92 + i * 11}" y="{y + 47}" width="7" height="7" fill="none" stroke="hsl({hue},30%,60%)" stroke-opacity=".7" stroke-width=".7"/>')
+    return o
+
+
+def io(x, y, hue):
+    o = []
+    for i in range(4):  # PHY lanes
+        o += fingers(x + 12 + i * 29, y + 30, 25, 58, hue, 1.8)
+        o += logic(x + 12 + i * 29, y + 92, 25, 16, hue, 22, "cellsB")
+        o.append(t(x + 24.5 + i * 29, y + 122, f"PHY{i}", "tiny", "middle"))
+    return o
+
+
+def boot(x, y, hue):
+    o = [r(x + 12, y + 28, 120, 26, f"hsl({hue},16%,14%)", f"hsl({hue},22%,50%)", .55),
+         r(x + 14, y + 30, 116, 22, "url(#rom)")]
+    for i in range(16):  # fuses
+        o.append(f'<circle cx="{x + 142 + (i % 8) * 6.5}" cy="{y + 34 + (i // 8) * 10}" r="1.4" fill="hsl({hue},25%,58%)" fill-opacity=".7"/>')
+    return o
+
+
+def render_engine(x, y, hue):
+    o = []
+    for i, name in enumerate(["FETCH", "RASTER", "SHADE", "BLEND"]):
+        cx = x + 12 + i * 81
+        o += logic(cx, y + 28, 75, 26, hue, 21, "cellsA" if i % 2 else "cellsB")
+        o.append(t(cx + 37.5, y + 44, name, "tiny", "middle"))
+        if i < 3:
+            o.append(f'<path d="M{cx + 76} {y + 41}h4" stroke="hsl({hue},30%,60%)" stroke-width="1"/>')
+    return o
+
+
+INSIDES = {"cpu": cpu, "gpu": gpu, "dsp": dsp, "pmic": pmic, "pmu": pmu,
+           "io": io, "boot": boot, "rend": render_engine}
+
+
+def route(runs, n, on, hue):
+    o = []
+    for x1, y1, x2, y2 in runs:
+        vert = x1 == x2
+        for i in range(n):
+            d = (i - (n - 1) / 2) * 2.6
+            a = (x1 + d, y1, x2 + d, y2) if vert else (x1, y1 + d, x2, y2 + d)
+            o.append(f'<line x1="{a[0]:g}" y1="{a[1]:g}" x2="{a[2]:g}" y2="{a[3]:g}" stroke="#8a7350" stroke-opacity=".55" stroke-width=".8"/>')
+        if on:
+            o.append(f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" class="data" stroke="hsl({hue},35%,72%)"/>')
     return o
 
 
 def render(repos, today):
     st = stats(repos, today)
-    total = sum(r["stargazers_count"] for r in repos) if repos else 0
+    total = sum(x["stargazers_count"] for x in repos) if repos else 0
     nrep = len(repos) if repos else 0
     rev = (today - JOINED).days
-    W, H = 860, 500
     on = {k: (v[1] is not None and v[1] <= ACTIVE_DAYS) for k, v in st.items()}
+    rnd = random.Random(6)
 
     o = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
         "<defs>",
-        '<pattern id="cells" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6M0 3H6" stroke="#fff" stroke-opacity=".05"/><path d="M2 0V3M5 3V6" stroke="#fff" stroke-opacity=".035"/></pattern>',
-        '<pattern id="sram" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#1b1d2b"/><rect width="2" height="2" fill="#2c3150"/></pattern>',
-        '<linearGradient id="si" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16161f"/><stop offset=".5" stop-color="#1c1a26"/><stop offset="1" stop-color="#121218"/></linearGradient>',
-        '<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>',
-        '<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>',
+        # standard cell rows, two variants
+        '<pattern id="cellsA" width="24" height="5" patternUnits="userSpaceOnUse">'
+        '<rect width="24" height="5" fill="#000" fill-opacity=".08"/>'
+        '<rect x="0" y=".5" width="5" height="4" fill="#fff" fill-opacity=".06"/><rect x="6" y=".5" width="3" height="4" fill="#fff" fill-opacity=".1"/>'
+        '<rect x="10" y=".5" width="7" height="4" fill="#fff" fill-opacity=".05"/><rect x="18" y=".5" width="5" height="4" fill="#fff" fill-opacity=".09"/></pattern>',
+        '<pattern id="cellsB" width="18" height="4" patternUnits="userSpaceOnUse">'
+        '<rect x="0" y=".5" width="4" height="3" fill="#fff" fill-opacity=".09"/><rect x="5" y=".5" width="6" height="3" fill="#fff" fill-opacity=".05"/>'
+        '<rect x="12" y=".5" width="2" height="3" fill="#fff" fill-opacity=".12"/><rect x="15" y=".5" width="3" height="3" fill="#fff" fill-opacity=".06"/></pattern>',
+        '<pattern id="bits" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" fill-opacity=".14"/><rect x="1" y="1" width="1" height="1" fill="#fff" fill-opacity=".06"/></pattern>',
+        '<pattern id="dec" width="3" height="2" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#fff" fill-opacity=".18"/></pattern>',
+        '<pattern id="amp" width="2" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" fill="#fff" fill-opacity=".18"/></pattern>',
+        '<pattern id="mac" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff" fill-opacity=".08"/><rect x="1" y="1" width="2" height="2" fill="#fff" fill-opacity=".1"/></pattern>',
+        '<pattern id="rom" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="#fff" fill-opacity=".18"/></pattern>',
+        '<pattern id="fill" width="30" height="6" patternUnits="userSpaceOnUse"><rect y="1" width="13" height="4" fill="#fff" fill-opacity=".025"/><rect x="15" y="1" width="6" height="4" fill="#fff" fill-opacity=".04"/><rect x="23" y="1" width="6" height="4" fill="#fff" fill-opacity=".02"/></pattern>',
+        '<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0c0c11" fill-opacity=".7"/></pattern>',
+        '<linearGradient id="si" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17171d"/><stop offset=".55" stop-color="#1b1a21"/><stop offset="1" stop-color="#141419"/></linearGradient>',
+        '<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".045"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>',
         "</defs>",
         "<style>",
-        "text{font-family:ui-monospace,'JetBrains Mono','Fira Code',Menlo,Consolas,monospace;fill:#d8d4e6;white-space:pre}",
-        ".mark{font-size:11px;letter-spacing:3px;fill:#a99f7a}",
-        ".big{font-size:13px;font-weight:700;letter-spacing:2px}",
-        ".role{font-size:9.5px;letter-spacing:1.5px;fill:#9b97ad}",
-        ".st{font-size:9.5px;fill:#b7b3c7}",
-        ".core{font-size:8.5px;letter-spacing:2px;fill:#8c88a0}",
-        ".gated{font-size:9px;letter-spacing:2px;fill:#6a667a}",
-        ".off{opacity:.42}",
-        ".led{animation:pulse 2.4s ease-in-out infinite}",
-        "@keyframes pulse{50%{opacity:.25}}",
-        ".bus{fill:none;stroke-width:2;stroke-dasharray:4 10;animation:flow 1.6s linear infinite}",
+        font_face("Regular", 400),
+        font_face("SemiBold", 600),
+        "text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}",
+        ".mark{font-size:11px;letter-spacing:3.2px;fill:#a3946c}",
+        ".big{font-size:13.5px;font-weight:600;letter-spacing:1.6px}",
+        ".role{font-size:9px;letter-spacing:1.6px;fill:#9c99a8}",
+        ".st{font-size:9.5px;fill:#bcb9c6}",
+        ".tiny{font-size:7px;letter-spacing:1.2px;fill:#8f8b9d}",
+        ".gated{font-size:9px;letter-spacing:.8px;fill:#8a8698}",
+        ".pwr{animation:pulse 3s ease-in-out infinite}",
+        "@keyframes pulse{50%{opacity:.35}}",
+        ".data{stroke-width:1.4;stroke-dasharray:3 11;stroke-opacity:.85;animation:flow 1.8s linear infinite}",
         "@keyframes flow{to{stroke-dashoffset:-28}}",
-        ".sheen{animation:sweep 9s ease-in-out infinite}",
+        ".sheen{animation:sweep 10s ease-in-out infinite}",
         "@keyframes sweep{0%{transform:translateX(-900px)}60%,100%{transform:translateX(900px)}}",
-        "@media (prefers-reduced-motion:reduce){.led,.bus,.sheen{animation:none}}",
+        "@media (prefers-reduced-motion:reduce){.pwr,.data,.sheen{animation:none}}",
         "</style>",
-        # package and die
-        f'<rect x="8" y="8" width="{W - 16}" height="{H - 16}" rx="18" fill="#0b0b10" stroke="#25232f"/>',
-        f'<rect x="40" y="40" width="{W - 80}" height="{H - 80}" rx="4" fill="url(#si)" stroke="#3a3648"/>',
-        f'<rect x="40" y="40" width="{W - 80}" height="{H - 80}" rx="4" fill="url(#cells)"/>',
+        # package, die, seal ring
+        f'<rect x="8" y="8" width="{W - 16}" height="{H - 16}" rx="16" fill="#0c0c10" stroke="#24232b"/>',
+        f'<rect x="40" y="40" width="{W - 80}" height="{H - 80}" rx="3" fill="url(#si)" stroke="#3b3844"/>',
+        f'<rect x="40" y="40" width="{W - 80}" height="{H - 80}" fill="url(#fill)"/>',
+        f'<rect x="60" y="60" width="{W - 120}" height="{H - 120}" fill="none" stroke="#4a4552" stroke-opacity=".7" stroke-width=".8"/>',
+        f'<rect x="62.5" y="62.5" width="{W - 125}" height="{H - 125}" fill="none" stroke="#4a4552" stroke-opacity=".45" stroke-width=".6"/>',
     ]
-    # bond pads around the die edge
+    # bond pads with ESD cells behind them
     for i in range(37):
-        px = 52 + i * 20.6
-        o.append(f'<rect x="{px:.1f}" y="46" width="9" height="6" fill="#8a7a45" opacity=".75"/>')
-        o.append(f'<rect x="{px:.1f}" y="{H - 52}" width="9" height="6" fill="#8a7a45" opacity=".75"/>')
-    for i in range(20):
-        py = 60 + i * 19.5
-        o.append(f'<rect x="46" y="{py:.1f}" width="6" height="9" fill="#8a7a45" opacity=".75"/>')
-        o.append(f'<rect x="{W - 52}" y="{py:.1f}" width="6" height="9" fill="#8a7a45" opacity=".75"/>')
-    o.append(t(70, 76, f"{USER.upper()}  N6-{rev}", "mark"))
-    o.append(t(W - 70, 76, "OPTIMIZATION IS LIFE", "mark", "end"))
+        px = 53 + i * 20.6
+        for py, ey in ((45, 54), (H - 52, H - 58)):
+            o.append(r(px, py, 10, 7, "#8d7c4c", "#c4ae6e", .4, .5))
+            o.append(r(px + 2, ey, 6, 3, "#3a3542"))
+    for i in range(22):
+        py = 64 + i * 19.6
+        for px, ex in ((45, 54), (W - 52, W - 58)):
+            o.append(r(px, py, 7, 10, "#8d7c4c", "#c4ae6e", .4, .5))
+            o.append(r(ex, py + 2, 3, 6, "#3a3542"))
+    # alignment marks in the corners
+    for cx, cy in ((30, 30), (W - 30, 30), (30, H - 30), (W - 30, H - 30)):
+        o.append(f'<path d="M{cx - 6} {cy}h12M{cx} {cy - 6}v12" stroke="#6d6577" stroke-width=".8"/>')
+    # scattered decap / filler cells in the gaps
+    for _ in range(60):
+        fx, fy = rnd.uniform(66, W - 80), rnd.uniform(66, H - 80)
+        o.append(r(round(fx), round(fy), rnd.choice([4, 6, 8]), 3, "#fff", extra=' fill-opacity=".035"'))
 
-    # buses under the blocks
-    for key, pts in BUSES:
-        hue = next(b[8] for b in BLOCKS if b[0] == key)
-        d = " ".join(f"{x},{y}" for x, y in pts)
-        o.append(f'<polyline points="{d}" fill="none" stroke="#3a3648" stroke-width="3"/>')
-        if on[key]:
-            o.append(f'<polyline points="{d}" class="bus" stroke="hsl({hue},80%,65%)"/>')
+    o.append(t(70, 80, f"{USER.upper()}  N6-{rev}", "mark"))
+    o.append(t(W - 70, 80, "OPTIMIZATION IS LIFE", "mark", "end"))
+
+    hue_of = {b[0]: b[8] for b in BLOCKS}
+    for key, runs, n in ROUTES:
+        o += route(runs, n, on[key], hue_of[key])
 
     for key, names, label, role, x, y, w, h, hue in BLOCKS:
         stars, last = st[key]
         lit = on[key]
-        g = [f'<g class="{"" if lit else "off"}">']
-        if lit:
-            g.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="hsl({hue},70%,45%)" opacity=".28" filter="url(#glow)"/>')
-        g.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="hsl({hue},38%,{17 if lit else 12}%)" stroke="hsl({hue},65%,{60 if lit else 35}%)" stroke-opacity=".8"/>')
-        g.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="url(#cells)"/>')
-        if key == "cpu":
-            g += cpu_cores(x, y, hue, lit)
-        if key == "gpu":
-            g += shader_array(x, y, hue, lit)
-        g.append(t(x + 12, y + 21, label, "big"))
-        g.append(f'<circle cx="{x + w - 14}" cy="{y + 16}" r="4" fill="{f"hsl({hue},90%,65%)" if lit else "#3a3648"}" class="{"led" if lit else ""}"/>')
-        tall = h >= 100
-        if tall:
-            g.append(t(x + 12, y + h - 26, role, "role"))
+        o.append("<g>")
+        o.append(r(x, y, w, h, f"hsl({hue},16%,{19 if lit else 15}%)", f"hsl({hue},20%,{50 if lit else 38}%)", .75, .8))
+        o.append(r(x, y, w, h, "url(#cellsA)", extra=' opacity=".6"'))
+        if key == "fab":
+            o += fabric(x, y, w, hue)
         else:
-            g.append(t(x + 12, y + 36, role, "role"))
+            o += INSIDES[key](x, y, hue)
+        o.append(t(x + 12, y + 19, label, "big"))
+        rx = x + 12 + len(label) * 10.2 + 8
+        if h >= 100:
+            o.append(t(x + 12, y + h - 22, role, "role"))
+        elif w < 150:
+            o.append(t(x + 12, y + 32, role, "role"))
+        else:
+            o.append(t(rx, y + 19, role, "role"))
         bits = []
         if stars:
             bits.append(f"{stars} star{'s' if stars != 1 else ''}")
         if last is not None:
             bits.append(f"pushed {ago(last)}")
-        line = " / ".join(bits)
-        sy = y + h - 10 if tall else y + 50
-        if h < 60:
-            sy = y + 50
+        sy = y + h - 8
         if lit:
-            g.append(t(x + 12, sy, line, "st"))
-        elif w >= 250:
-            g.append(t(x + 12, sy, "CLK GATED / " + line, "gated"))
+            o.append(t(x + 12, sy, "  /  ".join(bits), "st"))
+            o.append(r(x + w - 18, y + 11, 7, 7, f"hsl({hue},35%,66%)", extra=' class="pwr"'))
         else:
-            g.append(t(x + 12, sy, "CLK GATED", "gated"))
-            if last is not None:
-                g.append(t(x + 12, sy + 12, f"idle {ago(last).replace(' ago', '')}", "gated"))
-        g.append("</g>")
-        o += g
+            o.append(r(x, y, w, h, "url(#hatch)"))
+            idle = f"idle {ago(last).replace(' ago', '')}" if last is not None else "idle"
+            o.append(t(x + 12, sy, idle, "gated"))
+            if w < 150:
+                o.append(t(x + w - 10, sy, "CLK GATED", "tiny", "end"))
+            else:
+                o.append(t(x + w - 24, y + 18, "CLK GATED", "tiny", "end"))
+            o.append(r(x + w - 18, y + 11, 7, 7, "none", "#6e6a7c", 1, .9))
+        o.append("</g>")
 
     o.append(f'<g class="sheen"><rect x="40" y="40" width="260" height="{H - 80}" fill="url(#sheen)" transform="skewX(-18)"/></g>')
-    o.append(t(W / 2, H - 20, f"{nrep} repos  {total} stars  fabbed {JOINED.isoformat()}  rev {rev}", "mark", "middle"))
+    o.append(t(W / 2, H - 18, f"{nrep} REPOS  /  {total} STARS  /  FABBED {JOINED.isoformat()}  /  REV {rev}", "mark", "middle"))
     o.append("</svg>")
     return "\n".join(o) + "\n"
 
 
 if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
     today = datetime.date.today()
-    with open(os.path.join(here, "die.svg"), "w") as f:
+    with open(os.path.join(HERE, "die.svg"), "w") as f:
         f.write(render(fetch_repos(), today))
