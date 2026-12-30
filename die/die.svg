@@ -571,7 +571,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="141" y="320" width="6" height="3" fill="#fff" fill-opacity=".035"/>
 <rect x="583" y="93" width="4" height="3" fill="#fff" fill-opacity=".035"/>
 <rect x="567" y="116" width="4" height="3" fill="#fff" fill-opacity=".035"/>
-<text x="70" y="80" class="mark">NOBLE6  N6-1165</text>
+<text x="70" y="80" class="mark">NOBLE6  N6-1166</text>
 <rect x="262" y="67" width="68" height="20" fill="hsl(40,14%,15%)" stroke="hsl(40,25%,48%)" stroke-opacity="0.6" stroke-width="0.6"/>
 <path d="M264.0 69.0 L280.0 69.0 L280.0 85.0 L266.4 85.0 L266.4 71.4 L266.4 71.4 L277.6 71.4 L277.6 82.6 L268.8 82.6 L268.8 73.8 L268.8 73.8 L275.2 73.8 L275.2 80.2 L271.2 80.2 L271.2 76.2" fill="none" stroke="#b89a5c" stroke-width="1.1" stroke-opacity=".85"/>
 <rect x="284" y="70" width="20" height="14" fill="hsl(40,18%,20%)" stroke="hsl(40,22%,48%)" stroke-opacity="0.5" stroke-width="0.6"/>
@@ -826,7 +826,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="349" y="298" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="82" y="111" class="big">TOFFEE</text>
 <text x="82" y="280" class="role">CPU CLUSTER / LINUX 6.6</text>
-<text x="82" y="294" class="st">1 star  /  pushed today</text>
+<text x="82" y="294" class="st">1 star  /  pushed 1 day ago</text>
 <rect x="352" y="103" width="7" height="7" fill="hsl(258,35%,66%)" class="pwr"/>
 </g>
 <g>
@@ -958,7 +958,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="620" y="298" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="397" y="111" class="big">STRAND-BLUR</text>
 <text x="397" y="280" class="role">SHADER ARRAY</text>
-<text x="397" y="294" class="st">pushed today</text>
+<text x="397" y="294" class="st">pushed 1 day ago</text>
 <rect x="617" y="103" width="7" height="7" fill="hsl(198,35%,66%)" class="pwr"/>
 </g>
 <g>
@@ -1006,7 +1006,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="775" y="218" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="662" y="111" class="big">RESONA</text>
 <text x="662" y="200" class="role">AUDIO DSP</text>
-<text x="662" y="214" class="st">11 stars  /  pushed today</text>
+<text x="662" y="214" class="st">12 stars  /  pushed 1 day ago</text>
 <rect x="772" y="103" width="7" height="7" fill="hsl(338,35%,66%)" class="pwr"/>
 </g>
 <g filter="url(#gate)">
@@ -1192,7 +1192,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="481" y="393" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="82" y="336" class="big">STRAND</text>
 <text x="151.2" y="336" class="role">MEMORY FABRIC</text>
-<text x="82" y="389" class="st">1 star  /  pushed today</text>
+<text x="82" y="389" class="st">1 star  /  pushed 1 day ago</text>
 <rect x="472" y="328" width="7" height="7" fill="hsl(158,35%,66%)" class="pwr"/>
 </g>
 <g>
@@ -1238,7 +1238,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="608" y="393" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="517" y="336" class="big">EMBER</text>
 <text x="517" y="349" class="role">POWER / THERMAL</text>
-<text x="517" y="389" class="st">1 star  /  pushed today</text>
+<text x="517" y="389" class="st">1 star  /  pushed 1 day ago</text>
 <rect x="617" y="328" width="7" height="7" fill="hsl(14,35%,66%)" class="pwr"/>
 </g>
 <g>
@@ -1332,7 +1332,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="775" y="480" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="662" y="336" class="big">CANON</text>
 <text x="662" y="462" class="role">I/O HUB</text>
-<text x="662" y="476" class="st">8 stars  /  pushed today</text>
+<text x="662" y="476" class="st">8 stars  /  pushed 1 day ago</text>
 <rect x="772" y="328" width="7" height="7" fill="hsl(214,35%,66%)" class="pwr"/>
 </g>
 <g>
@@ -1385,7 +1385,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="261" y="480" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="82" y="431" class="big">NURA</text>
 <text x="130.8" y="431" class="role">BOOT ROM</text>
-<text x="82" y="476" class="st">pushed 11 days ago</text>
+<text x="82" y="476" class="st">pushed 12 days ago</text>
 <rect x="257" y="423" width="7" height="7" fill="hsl(92,35%,66%)" class="pwr"/>
 </g>
 <g filter="url(#gate)">
