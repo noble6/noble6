@@ -826,7 +826,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="349" y="298" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="82" y="111" class="big">TOFFEE</text>
 <text x="82" y="280" class="role">CPU CLUSTER / LINUX 6.6</text>
-<text x="82" y="294" class="st">1 star  /  pushed 1 day ago</text>
+<text x="82" y="294" class="st">1 star  /  pushed 2 day ago</text>
 <rect x="352" y="103" width="7" height="7" fill="hsl(258,35%,66%)" class="pwr"/>
 </g>
 <g>
@@ -958,7 +958,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="620" y="298" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="397" y="111" class="big">STRAND-BLUR</text>
 <text x="397" y="280" class="role">SHADER ARRAY</text>
-<text x="397" y="294" class="st">pushed 1 day ago</text>
+<text x="397" y="294" class="st">pushed 2 day ago</text>
 <rect x="617" y="103" width="7" height="7" fill="hsl(198,35%,66%)" class="pwr"/>
 </g>
 <g>
@@ -1192,7 +1192,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="481" y="393" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="82" y="336" class="big">STRAND</text>
 <text x="151.2" y="336" class="role">MEMORY FABRIC</text>
-<text x="82" y="389" class="st">1 star  /  pushed 1 day ago</text>
+<text x="82" y="389" class="st">1 star  /  pushed 2 day ago</text>
 <rect x="472" y="328" width="7" height="7" fill="hsl(158,35%,66%)" class="pwr"/>
 </g>
 <g>
@@ -1238,7 +1238,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="608" y="393" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="517" y="336" class="big">EMBER</text>
 <text x="517" y="349" class="role">POWER / THERMAL</text>
-<text x="517" y="389" class="st">1 star  /  pushed 1 day ago</text>
+<text x="517" y="389" class="st">1 star  /  pushed 2 day ago</text>
 <rect x="617" y="328" width="7" height="7" fill="hsl(14,35%,66%)" class="pwr"/>
 </g>
 <g>
@@ -1332,7 +1332,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="775" y="480" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="662" y="336" class="big">CANON</text>
 <text x="662" y="462" class="role">I/O HUB</text>
-<text x="662" y="476" class="st">8 stars  /  pushed 1 day ago</text>
+<text x="662" y="476" class="st">8 stars  /  pushed 2 day ago</text>
 <rect x="772" y="328" width="7" height="7" fill="hsl(214,35%,66%)" class="pwr"/>
 </g>
 <g>
@@ -1453,7 +1453,7 @@ text{font-family:'Chakra Petch',sans-serif;fill:#d9d6e0}
 <rect x="613" y="480" width="2" height="2" fill="#fff" fill-opacity=".12"/>
 <text x="302" y="431" class="big">ORANGE</text>
 <text x="371.2" y="431" class="role">RENDER ENGINE</text>
-<text x="302" y="476" class="gated">idle 7 months</text>
+<text x="302" y="476" class="gated">pushed 1 day ago</text>
 <text x="611" y="430" class="tiny" text-anchor="end">CLK GATED</text>
 <rect x="617" y="423" width="7" height="7" fill="none" stroke="#6e6a7c" stroke-opacity="1" stroke-width="0.9"/>
 </g>
